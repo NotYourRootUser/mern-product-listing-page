@@ -1,132 +1,159 @@
-# Mission 5 phase 2 - Turners Robots
+# MERN Product Listing Page
+
+A full-stack product listing feature built with the MERN stack. This project displays listing data from MongoDB, supports dynamic product routes, and allows users to place bids through a connected backend API.
+
+This repository is a personal showcase version of the Product Listing Page feature I built as part of a larger team auction marketplace project.
 
 ---
+
+## Project Overview
+
+This project demonstrates a product listing workflow built with MongoDB, Express.js, React, and Node.js. The application retrieves listing data from MongoDB, renders individual product pages using dynamic route parameters, and supports bid updates through the backend API.
+
+---
+
+## Features
+
+- View a product listing using a dynamic listing ID
+- Fetch listing data from MongoDB
+- Display product title, images, pricing, seller details, and description
+- Submit bids through the backend API
+- Validate that bids must be higher than the current bid
+- Seed listing data locally for testing
+- Run frontend and backend separately for local development
+
+---
+
+## My Contribution
+
+This repository focuses on the Product Listing Page feature I built and integrated from a larger team auction marketplace project.
+
+- Built the Product Listing Page frontend
+- Connected the page to backend listing data from MongoDB
+- Implemented bid submission and validation flow
+- Added seller details and related listings
+- Extracted and documented this feature as a standalone personal showcase project
+
+---
+
+## Tech Stack
+
+### Frontend
+- React
+- React Router
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+  
+---
+
+## Project Structure
+
+```bash
+client/   # React frontend for the product listing page
+server/   # Express API, MongoDB models, routes, controllers, and seed utilities
+```
+
+---
+
 ## Installation
 
-Run the following in the terminal within both the 'server' and 'client' folder directories to install all the necessary packages.
+Install dependencies in both project folders:
 
 ```bash
-npm install
-```
-This will install all necessary packages from `package.json`
-
----
-
-## Usage
-
-To begin using this project, after the previous installation steps are completed, you will need to run both the frontend and the backend.
-
-To do so run the following in the terminal, within both directories as before *(client & server)*:
-
-```bash
-npm run dev
+cd server && npm install
+cd ../client && npm install
 ```
 
-This runs nodemon through the server.js, and React through the App.jsx.
-
-#### Note
-You will also need to add a valid MonogDB local database route which you need to place into your own .env under the variable name `MONGODB_URI='mongodb://localhost:12345/<example>'`
-
 ---
-## Search Results Page
-The 'Search Results' page fetches a list of listings from the MongoDB Database and displays them to the user, depending on the search query provided.
 
-### Features
-- Fetches all listings that meet the search criteria from the database
-- Places this information in the form of an array in a grid
-  - Displays the following:
-    - Title
-    - Description
-    - Price
-    - Image
-- Clicking on the top left icon on an image will open the **'Quick View'** feature, displaying more specific information as well as a bidding screen.
+## Environment Variables
 
-### Routes
-**Frontend:** `http://localhost:5173/searchresults` *(This will be appended with the search query)*
+Create a `.env` file inside the `server` folder and add your MongoDB connection string.
 
-**Backend:** `GET /api/search`
+`MONGODB_URI=mongodb://localhost:27017/your-database-name`
+
+`PORT=3000`
+
+Replace `your-database-name` with your own local MongoDB database name.
 
 ---
 
-## Product Listing Page
+## Running the Project
 
-The Product Listing Page displays a product listing from MongoDB using a dynamic listing ID and allows users to place bids, view seller information, browse related listings, and navigate into the comparison flow.
+You need to run both the backend and frontend.
 
-### Features
-- Fetches a listing from MongoDB by ID
-- Displays product gallery, title, description, seller details, and pricing
-- Allows users to place a higher bid
-- Validates that bids must be greater than the current bid
-- Displays related listings
-- Displays seller’s other listings
-- Supports navigation to the comparison table
-- Uses seeded listings data so the page can be tested locally by the team
+### Start the server
+Go into the `server` folder, install dependencies, and run `npm run dev`.
 
-### Routes
+### Start the client
+Go into the `client` folder, install dependencies, and run `npm run dev`.
 
-#### Frontend
+---
+
+## Seeding Listing Data
+
+Go into `server/listing-data-cli` and run `node commands/commands.js seedListings`.
+
+To clear existing listings first, run `node commands/commands.js deleteAllListings`, then run `node commands/commands.js seedListings` again.
+
+---
+
+## Routes
+
+### Frontend
+- `/`
 - `/productlisting/:id`
 
-#### Backend
-- `GET /api/listings` fetch all listings
-- `GET /api/listings/:id` fetch a listing by ID
-- `PATCH /api/listings/:id/bid` submit a higher bid for a listing
+### Backend
+- `GET /api/listings` - fetch all listings
+- `GET /api/listings/:id` - fetch a single listing by ID
+- `PATCH /api/listings/:id/bid` - submit a new bid for a listing
 
-### Example bid request
+---
+
+## Example Bid Request
+
 ```json
 {
   "bidAmount": 500
 }
 ```
 
-### Example test route
-- `http://localhost:5173/productlisting/69c4fb2929691828d2f6f6dd`
+---
 
-### Listings seed command
-Run the listings seed so the same product data is available locally:
+## Example Product Route
 
-```bash
-cd server/auction-data-cli
-node commands/commands.js seedListings
-```
+`http://localhost:5173/productlisting/69c4fb2929691828d2f6f6dd`
 
-Optional reset first:
-
-```bash
-node commands/commands.js deleteAllListings
-node commands/commands.js seedListings
-```
-
-### How to run
-
-#### Server
-```bash
-cd server
-npm install
-npm run dev
-```
-
-#### Client
-```bash
-cd client
-npm install
-npm run dev
-```
-
-### Notes
-- MongoDB must be running locally
-- The product page uses data from the `listings` collection
-- A valid MongoDB listing ID is required in the frontend route
-- Seeded listings data is included so other team members can test the page locally
-- Homepage design cards and product listing data may use different data sources unless fully connected
+Use a valid MongoDB listing ID from your seeded data.
 
 ---
 
-## Contributors
+## Notes
 
-The following GitHub profiles contributed to the project:
+- MongoDB must be running locally
+- A valid `MONGODB_URI` is required in the server `.env`
+- The product listing page uses seeded listing data for local testing
+- A valid listing ID is required to view an individual product page
+- This repository is focused on the product listing feature and related backend/API functionality
 
-- ##### **Lharry95** (Lharyzza Vai'ai)
-- ##### **NotYourRootUser** (Justin Uasele)
-- ##### **HayleyW-lab** (Hayley Wilson)
-- ##### **pa-missionreadyhq** (Paywand Amir)
+---
+
+## Future Improvements
+
+- Add form validation feedback on the frontend
+- Improve error handling for invalid listing IDs
+- Add image upload support
+- Add unit and integration tests
+
+---
+
+## Author
+
+Justin Uasele  
+GitHub: [NotYourRootUser](https://github.com/NotYourRootUser)
